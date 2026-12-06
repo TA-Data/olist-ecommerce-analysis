@@ -23,7 +23,7 @@ The dashboard includes:
 - Monthly on-time delivery performance
 - Average delivery time by Brazilian state
 
-**Tableau Public:** [Add dashboard link]
+**[View Interactive Tableau Dashboard](https://public.tableau.com/app/profile/tanzim.abir/viz/OlistE-CommercePerformanceDashboard_17965209276560/OlistE-CommercePerformanceDashboard)**
 
 ## Project Structure
 - `sql/` — SQL analysis scripts
