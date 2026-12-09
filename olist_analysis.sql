@@ -37,6 +37,19 @@ GROUP BY
         'Unknown / Missing')
 ORDER BY total_revenue DESC;
 
+-- Average number of orders per customer 
+SELECT COUNT(*) AS total_customers,
+       SUM(customer_order_count) AS total_orders,
+       ROUND(AVG(customer_order_count),2
+	   ) AS average_orders_per_customer
+FROM (SELECT c.customer_unique_id,
+			 COUNT(DISTINCT o.order_id) AS customer_order_count
+      FROM olist_customers_dataset AS c
+      INNER JOIN olist_orders_dataset AS o
+	  ON c.customer_id = o.customer_id
+      GROUP BY c.customer_unique_id
+	 ) AS customer_summary;
+
 -- One-Time Customers vs. Repeat Customers 
 SELECT CASE WHEN customer_order_count = 1 THEN 'One-time Customer'
 	   ELSE 'Repeat Customer' END AS customer_type,
